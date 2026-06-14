@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultado - Decisión Crediticia PYME</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>Motor de Decisión Crediticia</h1>
+    <span class="badge">PYME</span>
+  </header>
+
+  <div class="result-container">
+    <div class="result-card">
+
+      <!-- Header dinámico -->
+      <div class="result-header" id="resultHeader">
+        <div class="result-icon" id="resultIcon">✅</div>
+        <h2 id="resultDecision">APROBADO</h2>
+        <div class="score-big" id="resultScore">78/100</div>
+      </div>
+
+      <div class="result-body">
+
+        <!-- Barra de score -->
+        <div class="score-bar-container">
+          <div class="score-bar-label">
+            <span>Riesgo alto</span>
+            <span>Riesgo moderado</span>
+            <span>Riesgo bajo</span>
+          </div>
+          <div class="score-bar">
+            <div class="score-bar-fill" id="scoreBarFill" style="width: 0%"></div>
+          </div>
+          <div class="score-markers">
+            <span>0</span>
+            <span>45</span>
+            <span>70</span>
+            <span>100</span>
+          </div>
+        </div>
+
+        <!-- Explicación -->
+        <h3 style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1rem;">Explicación de la decisión</h3>
+        <div class="explanation" id="explanation">Cargando...</div>
+
+        <!-- Ratios -->
+        <h3 style="color: var(--primary); margin-bottom: 0.75rem; font-size: 1rem;">Ratios financieros</h3>
+        <div class="detail-grid" id="ratiosGrid"></div>
+
+        <!-- Scores -->
+        <h3 style="color: var(--primary); margin-bottom: 0.75rem; font-size: 1rem;">Desglose de puntuación</h3>
+        <div class="detail-grid" id="scoresGrid"></div>
+
+        <!-- Acciones -->
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="downloadReport()">📄 Descargar reporte PDF</button>
+          <button class="btn btn-secondary" onclick="goBack()">← Nueva evaluación</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

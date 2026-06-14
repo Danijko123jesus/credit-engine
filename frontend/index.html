@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motor de Decisión Crediticia PYME</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>Motor de Decisión Crediticia</h1>
+    <span class="badge">PYME</span>
+  </header>
+
+  <div class="container">
+
+    <!-- Steps -->
+    <div class="steps" id="steps">
+      <div class="step active" data-step="1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Empresa</span>
+      </div>
+      <div class="step" data-step="2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Resultados</span>
+      </div>
+      <div class="step" data-step="3">
+        <div class="step-circle">3</div>
+        <span class="step-label">Balance</span>
+      </div>
+      <div class="step" data-step="4">
+        <div class="step-circle">4</div>
+        <span class="step-label">Historial</span>
+      </div>
+      <div class="step" data-step="5">
+        <div class="step-circle">5</div>
+        <span class="step-label">Solicitud</span>
+      </div>
+    </div>
+
+    <!-- Error message -->
+    <div class="error-message" id="errorMessage"></div>
+
+    <!-- Step 1: Datos de la empresa -->
+    <div class="card active" data-card="1">
+      <h2>Datos de la empresa</h2>
+      <p class="subtitle">Información general del solicitante</p>
+      <div class="form-group">
+        <label>Nombre de la empresa</label>
+        <input type="text" id="company_name" placeholder="Ej: Comercializadora ABC, S.A. de C.V." required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>RFC</label>
+          <input type="text" id="rfc" placeholder="ABC010101XXX">
+        </div>
+        <div class="form-group">
+          <label>Industria</label>
+          <input type="text" id="industry" placeholder="Ej: Comercio, Manufactura">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Años en operación</label>
+        <input type="number" id="years_in_operation" min="0" value="3">
+      </div>
+      <div class="btn-group">
+        <span></span>
+        <button class="btn btn-primary" onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Estado de resultados -->
+    <div class="card" data-card="2">
+      <h2>Estado de resultados</h2>
+      <p class="subtitle">Ingresos y gastos del último ejercicio</p>
+      <div class="form-group">
+        <label>Ingresos totales ($)</label>
+        <input type="number" id="revenue" min="0" step="0.01" value="5000000">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Costo de ventas ($)</label>
+          <input type="number" id="cost_of_goods_sold" min="0" step="0.01" value="3000000">
+        </div>
+        <div class="form-group">
+          <label>Gastos operativos ($)</label>
+          <input type="number" id="operating_expenses" min="0" step="0.01" value="1000000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Utilidad neta ($)</label>
+        <input type="number" id="net_profit" min="0" step="0.01" value="500000">
+      </div>
+      <div class="form-group">
+        <label>Utilidad operativa ($)</label>
+        <input type="number" id="operating_income" min="0" step="0.01" value="800000">
+      </div>
+      <div class="form-group">
+        <label>Gastos financieros (intereses) ($)</label>
+        <input type="number" id="interest_expenses" min="0" step="0.01" value="200000">
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+        <button class="btn btn-primary" onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Balance general -->
+    <div class="card" data-card="3">
+      <h2>Balance general</h2>
+      <p class="subtitle">Activos, pasivos y capital contable</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Activo circulante ($)</label>
+          <input type="number" id="current_assets" min="0" step="0.01" value="2500000">
+        </div>
+        <div class="form-group">
+          <label>Activo no circulante ($)</label>
+          <input type="number" id="non_current_assets" min="0" step="0.01" value="1500000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Activo total ($)</label>
+        <input type="number" id="total_assets" min="0" step="0.01" value="4000000">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Pasivo circulante ($)</label>
+          <input type="number" id="current_liabilities" min="0" step="0.01" value="1000000">
+        </div>
+        <div class="form-group">
+          <label>Pasivo no circulante ($)</label>
+          <input type="number" id="non_current_liabilities" min="0" step="0.01" value="800000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Pasivo total ($)</label>
+        <input type="number" id="total_liabilities" min="0" step="0.01" value="1800000">
+      </div>
+      <div class="form-group">
+        <label>Capital contable ($)</label>
+        <input type="number" id="equity" min="0" step="0.01" value="2200000">
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+        <button class="btn btn-primary" onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Historial crediticio -->
+    <div class="card" data-card="4">
+      <h2>Historial crediticio</h2>
+      <p class="subtitle">Comportamiento crediticio previo</p>
+      <div class="form-group">
+        <label>Score de historial crediticio (0-10)</label>
+        <input type="number" id="credit_history_score" min="0" max="10" value="7">
+      </div>
+      <div class="form-group">
+        <label>Incumplimientos previos</label>
+        <input type="number" id="previous_defaults" min="0" value="0">
+      </div>
+      <div class="form-group">
+        <label>Riesgo de la industria</label>
+        <select id="industry_risk">
+          <option value="bajo">Bajo</option>
+          <option value="medio" selected>Medio</option>
+          <option value="alto">Alto</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Perspectiva económica actual</label>
+        <select id="economic_outlook">
+          <option value="favorable">Favorable</option>
+          <option value="estable" selected>Estable</option>
+          <option value="desfavorable">Desfavorable</option>
+        </select>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+        <button class="btn btn-primary" onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Solicitud actual -->
+    <div class="card" data-card="5">
+      <h2>Solicitud actual</h2>
+      <p class="subtitle">Detalles del crédito solicitado</p>
+      <div class="form-group">
+        <label>Monto solicitado ($)</label>
+        <input type="number" id="loan_amount" min="0" step="0.01" value="1000000">
+      </div>
+      <div class="form-group">
+        <label>Plazo (meses)</label>
+        <input type="number" id="loan_term_months" min="1" value="12">
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+        <button class="btn btn-success" onclick="submitForm()">Enviar solicitud</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner">
+      <div class="spinner-icon"></div>
+      <p>Analizando solicitud...</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
